@@ -9,12 +9,14 @@ made a music streaming app because i my ipod broke and i was so tired of dealing
 - pwa with mobile first design
 - media sessions api = shows nowplaying song on lock screen
 - streams mp3 audio from track in cloudflare bucket
+  - will be self hosting soon though...
 - search function allowing for fuzzy search and keyword
 - state persistance, allows for track resume at relevant duration point on reload
-- sidebar with track catalog corresponding to r2 folders
+- sidebar with track catalog corresponding to r2 folders/genre/artist
 - track shuffle (actually shuffles, spotify ur dust) 
 - 'up next' queue showing 5 songs playing next with addition/deletion
-- service workers to cache tracks for offline playback
+  - can also add songs to the queue thru the catalog
+- favorite songs heart toggle with corresponding folder
 - app shell cached as well so that the ui loads offline
 - i drew the icon 😎
 
