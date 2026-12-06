@@ -325,7 +325,7 @@ function loadTrack(index) {
     //curr_track.load();
     curr_track.src = `/stream/${track.id}`;
 
-    track_art.style.backgroundImage = `url('/art/${track.id}')`;
+    track_art.style.backgroundImage = `url('${artUrl(track)}')`;
     track_name.textContent = track.title;
     track_artist.textContent = track.artist;
     now_player.textContent = `playing ${index + 1} of ${track_list.length}`;
@@ -459,6 +459,12 @@ function formatTime(seconds) {
 }
 
 
+// Art is cached by URL in the service worker, and track ids are reassigned on every
+// reindex. Including the r2_key makes the cache entry specific to the actual song.
+function artUrl(track) {
+    return `/art/${track.id}?k=${encodeURIComponent(track.r2_key).replace(/'/g, "%27")}`;
+}
+
 function updateMediaSession(track) {
     if (!('mediaSession' in navigator)) return;
 
@@ -467,7 +473,7 @@ function updateMediaSession(track) {
         artist: track.artist,
         album: track.album,
         artwork: [
-            { src: `/art/${track.id}`, sizes: '512x512', type: 'image/jpeg' }
+            { src: artUrl(track), sizes: '512x512', type: 'image/jpeg' }
         ]
     });
     setupMediaSessionHandlers();
@@ -592,7 +598,7 @@ function loadQueuedTrack(track) {
     curr_track.src = `/stream/${track.id}`;
     curr_track.load();
 
-    track_art.style.backgroundImage = `url('/art/${track.id}')`;
+    track_art.style.backgroundImage = `url('${artUrl(track)}')`;
     track_name.textContent = track.title;
     track_artist.textContent = track.artist;
     now_player.textContent = "playing from queue";
