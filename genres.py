@@ -28,7 +28,7 @@ CACHE_KEY = "artist_genres.json"
 LOCAL_CACHE_PATH = LOCAL_DB_PATH + ".artist_genres.json"
 OVERRIDES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "genre_overrides.json")
 UNKNOWN = "Unknown Genre"
-USER_AGENT = "TuneupLibrary/1.0 ( https://github.com )"
+USER_AGENT = "TuneupLibrary/1.0 ( https://github.com/zurimckee/tuneup )"
 LASTFM_API_KEY = os.environ.get("LASTFM_API_KEY")
 
 # Checked in order for each tag; the first bucket with a keyword contained in
@@ -102,6 +102,12 @@ def _get_json(url, min_interval):
             if e.code in (429, 503) and attempt < 3:
                 time.sleep(2 * (attempt + 1))
                 continue
+            try:
+                body = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                body = ""
+            if body:
+                e.msg = f"{e.msg}: {body}"
             raise
         except urllib.error.URLError:
             if attempt < 3:
