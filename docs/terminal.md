@@ -20,4 +20,4 @@
 8. **add changes to github and commit with message**
     a. `git add .`
     b. `git commit -m "bs message"`
-
+    c. `git push`
