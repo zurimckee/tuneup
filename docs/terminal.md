@@ -8,7 +8,7 @@
     b. `yt-dlp -x --audio-format mp3 --audio-quality 320K` (get rid of everything after `?si`)
 3. **navigate to tuneup folder**
 4. **start venv**
-    a. `source /${your_path_to_tuneup}/.venv/bin/activate`
+    a. `source .venv/bin/activate`
 5. **upload songs to cloudflare via api using upload.py script**
     a. `python upload.py <folder>` 
         i. folder is the folder that you placed the mp3 files in during step 1
